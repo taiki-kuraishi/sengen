@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+worker-configuration.d.ts
+*.log
+
+# 実装計画はローカル限定。commit も push もしない (→ CLAUDE.md)。
+# 設計 spec (docs/specs/) は逆に必ず commit する。
+docs/superpowers/
+
+# エージェントの作業スクラッチ。
+.superpowers/
