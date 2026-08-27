@@ -385,9 +385,13 @@ Workers static assets で 1 枚のページを配る。vanilla TS + ネイティ
 
 ## 8. テスト
 
-Vitest + `@cloudflare/vitest-pool-workers` の **1 ランナーで全部**。roppoh は `bun test` だが、
-DO を通すテストには workerd が要るので pool-workers 側に寄せる。純粋関数のテストも同じランナー
-で動く(DO を起動しないので速い)。bun はパッケージマネージャのまま(→ 10 章)。
+Vitest + **`@cloudflare/vitest-plugin`** の 1 ランナーで全部。roppoh は `bun test` だが、DO を
+通すテストには workerd が要るのでこちらに寄せる。純粋関数のテストも同じランナーで動く(DO を
+起動しないので速い)。bun はパッケージマネージャのまま(→ 10 章)。
+
+> `@cloudflare/vitest-pool-workers` ではない。0.22.0 で `./config` の export が落ちており、
+> `defineWorkersConfig` を import できない。現在の口は `@cloudflare/vitest-plugin` の
+> `cloudflareTest({ wrangler: { configPath } })`(vitest 4 系)。実際に両方試して確認済み。
 
 | 対象                     | 内容                                                             |
 | ------------------------ | ---------------------------------------------------------------- |
